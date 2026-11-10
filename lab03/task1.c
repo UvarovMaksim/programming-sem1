@@ -1,44 +1,42 @@
 #include <stdio.h>
-#include <stdlib.h>
-#include <time.h>
 
-#define SIZE 15
+#define BUFFER_SIZE 256
 
 int main() {
-    // Встановлюємо кодування UTF-8 для консолі Windows (зміна мовної сторінки)
-    system("chcp 65001 > nul");
+    char str[BUFFER_SIZE];
 
-    int A[SIZE];
-    int i, j;
-    int inversions_count = 0;
-
-    // Ініціалізація генератора випадкових чисел
-    srand(time(NULL));
-
-    // Заповнення масиву числами з діапазону [-50; 50]
-    for (i = 0; i < SIZE; i++) {
-        A[i] = (rand() % 101) - 50;
-    }
-
-    // Виведення вихідного масиву
-    printf("Вихідний масив A:\n[ ");
-    for (i = 0; i < SIZE; i++) {
-        printf("%d ", A[i]);
-    }
-    printf("]\n\n");
-
-    // Обчислення кількості інверсій (Варіант 14)
-    for (i = 0; i < SIZE - 1; i++) {
-        for (j = i + 1; j < SIZE; j++) {
-            if (A[i] > A[j]) {
-                inversions_count++;
-            }
+    printf("Enter a text string: ");
+    if (fgets(str, sizeof(str), stdin) != NULL) {
+        // 1. Manual scan to find and remove the trailing newline character from fgets
+        int i = 0;
+        while (str[i] != '\0' && str[i] != '\n') {
+            i++;
         }
-    }
+        str[i] = '\0'; // Replace newline with null-terminator
 
-    // Виведення результату українською мовою
-    printf("Результат індивідуального завдання (Варіант 14):\n");
-    printf("Кількість інверсій у масиві = %d\n", inversions_count);
+        // 2. Individual task logic (Variant 1): Count words separated by spaces
+        int word_count = 0;
+        int in_word = 0;
+        int index = 0;
+
+        while (str[index] != '\0') {
+            if (str[index] != ' ' && str[index] != '\t') {
+                if (!in_word) {
+                    in_word = 1;
+                    word_count++;
+                }
+            } else {
+                in_word = 0;
+            }
+            index++;
+        }
+
+        // 3. Print results
+        printf("Processed string: %s\n", str);
+        printf("Total number of words: %d\n", word_count);
+    } else {
+        printf("Error reading input.\n");
+    }
 
     return 0;
 }
