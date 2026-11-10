@@ -1,41 +1,66 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <math.h>
 
-#define BUFFER_SIZE 256
+#define SIZE 15
 
 int main() {
-    char str[BUFFER_SIZE];
+    int arr[SIZE];
+    
+    // Ініціалізація генератора випадкових чисел
+    srand(time(NULL));
 
-    printf("Enter a text string: ");
-    if (fgets(str, sizeof(str), stdin) != NULL) {
-        // 1. Manual scan to find and remove the trailing newline character from fgets
-        int i = 0;
-        while (str[i] != '\0' && str[i] != '\n') {
-            i++;
+    // Заповнення масиву числами від -50 до 50
+    for (int i = 0; i < SIZE; i++) {
+        arr[i] = (rand() % 101) - 50;
+    }
+
+    // Вивід вихідного масиву
+    printf("Initial array:\n");
+    for (int i = 0; i < SIZE; i++) {
+        printf("%4d ", arr[i]);
+    }
+    printf("\n\n");
+
+    // --- ІНДИВІДУАЛЬНЕ ЗАВДАННЯ (Варіант 1) ---
+    // 1. Пошук мінімального за модулем елемента (ініціалізація нульовим елементом)
+    int min_abs_val = abs(arr[0]);
+    int min_abs_index = 0;
+    for (int i = 1; i < SIZE; i++) {
+        if (abs(arr[i]) < min_abs_val) {
+            min_abs_val = abs(arr[i]);
+            min_abs_index = i;
         }
-        str[i] = '\0'; // Replace newline with null-terminator
+    }
 
-        // 2. Individual task logic (Variant 1): Count words separated by spaces
-        int word_count = 0;
-        int in_word = 0;
-        int index = 0;
-
-        while (str[index] != '\0') {
-            if (str[index] != ' ' && str[index] != '\t') {
-                if (!in_word) {
-                    in_word = 1;
-                    word_count++;
-                }
-            } else {
-                in_word = 0;
-            }
-            index++;
+    // 2. Пошук суми елементів, розташованих після першого від'ємного
+    int first_negative_index = -1;
+    for (int i = 0; i < SIZE; i++) {
+        if (arr[i] < 0) {
+            first_negative_index = i;
+            break;
         }
+    }
 
-        // 3. Print results
-        printf("Processed string: %s\n", str);
-        printf("Total number of words: %d\n", word_count);
+    long long sum_after_negative = 0;
+    if (first_negative_index != -1 && first_negative_index < SIZE - 1) {
+        for (int i = first_negative_index + 1; i < SIZE; i++) {
+            sum_after_negative += arr[i];
+        }
+    }
+
+    // Вивід результатів обчислень
+    printf("--- COMPUTATION RESULTS ---\n");
+    printf("Minimum absolute element: %d (value: %d, index: %d)\n", 
+           min_abs_val, arr[min_abs_index], min_abs_index);
+
+    if (first_negative_index != -1) {
+        printf("First negative element: %d (at index %d)\n", 
+               arr[first_negative_index], first_negative_index);
+        printf("Sum of elements after first negative: %lld\n", sum_after_negative);
     } else {
-        printf("Error reading input.\n");
+        printf("No negative elements found in the array.\n");
     }
 
     return 0;
