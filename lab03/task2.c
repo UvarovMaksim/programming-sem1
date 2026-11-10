@@ -7,44 +7,53 @@
 
 int main() {
     int matrix[ROWS][COLS];
-    int i, j;
-
+    
     // Ініціалізація генератора випадкових чисел
     srand(time(NULL));
 
-    // Заповнення матриці випадковими числами з діапазону [-10; 10]
-    // Використовуємо принцип Row-Major Order для ефективного доступу до пам'яті
-    for (i = 0; i < ROWS; i++) {
-        for (j = 0; j < COLS; j++) {
-            matrix[i][j] = (rand() % 21) - 10;
+    // Заповнення матриці за принципом Row-Major Order (зовнішній - рядки, внутрішній - стовпчики)
+    for (int i = 0; i < ROWS; i++) {
+        for (int j = 0; j < COLS; j++) {
+            matrix[i][j] = (rand() % 21) - 10; // Випадкові числа від -10 до 10
         }
     }
 
-    // Виведення матриці ДО обробки
-    printf("Матриця ДО дзеркального відображення (%dx%d):\n", ROWS, COLS);
-    for (i = 0; i < ROWS; i++) {
-        for (j = 0; j < COLS; j++) {
-            printf("%6d ", matrix[i][j]); // Фіксована ширина поля %6
+    // Вивід початкової матриці у вигляді акуратної таблиці
+    printf("Matrix before processing:\n");
+    for (int i = 0; i < ROWS; i++) {
+        for (int j = 0; j < COLS; j++) {
+            printf("%6d", matrix[i][j]);
         }
         printf("\n");
     }
     printf("\n");
 
-    // Індивідуальне завдання (Варіант 14): Дзеркальне відображення відносно вертикальної осі симетрії[cite: 6]
-    // Міняємо місцями елементи в кожному рядку: перший з останнім, другий з передостаннім тощо.
-    for (i = 0; i < ROWS; i++) {
-        for (j = 0; j < COLS / 2; j++) {
-            int temp = matrix[i][j];
-            matrix[i][j] = matrix[i][COLS - 1 - j];
-            matrix[i][COLS - 1 - j] = temp;
+    // --- ІНДИВІДУАЛЬНЕ ЗАВДАННЯ (Варіант 1) ---
+    // 1. Знайти мінімальний елемент для кожної колонки
+    printf("Minimum elements for each column:\n");
+    for (int j = 0; j < COLS; j++) {
+        int min_col_val = matrix[0][j];
+        for (int i = 1; i < ROWS; i++) {
+            if (matrix[i][j] < min_col_val) {
+                min_col_val = matrix[i][j];
+            }
         }
+        printf("Column %d: %d\n", j, min_col_val);
+    }
+    printf("\n");
+
+    // 2. Поміняти місцями перший і останній рядки матриці
+    for (int j = 0; j < COLS; j++) {
+        int temp = matrix[0][j];
+        matrix[0][j] = matrix[ROWS - 1][j];
+        matrix[ROWS - 1][j] = temp;
     }
 
-    // Виведення матриці ПІСЛЯ обробки
-    printf("Матриця ПІСЛЯ дзеркального відображення (Варіант 14):\n");
-    for (i = 0; i < ROWS; i++) {
-        for (j = 0; j < COLS; j++) {
-            printf("%6d ", matrix[i][j]);
+    // Вивід матриці після обробки
+    printf("Matrix after swapping first and last rows:\n");
+    for (int i = 0; i < ROWS; i++) {
+        for (int j = 0; j < COLS; j++) {
+            printf("%6d", matrix[i][j]);
         }
         printf("\n");
     }
